@@ -1,0 +1,33 @@
+{
+  "name": "@itsmepanks/rlm-skills",
+  "version": "0.1.0",
+  "description": "Recursive Language Model skills for Claude — handle long context without context rot. Two skills: rlm (self-recursion, no API keys) and rlmx (external sub-LM via Anthropic, OpenAI, Z.ai, OpenCode Zen, MiniMax).",
+  "bin": {
+    "rlm-skills": "./installer/bin/rlm-skills.js"
+  },
+  "files": [
+    "installer/",
+    "rlm/",
+    "rlmx/",
+    "shared/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node installer/bin/rlm-skills.js --version"
+  },
+  "keywords": [
+    "claude",
+    "skill",
+    "long-context",
+    "rlm",
+    "anthropic",
+    "openai",
+    "z.ai",
+    "minimax"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  }
+}

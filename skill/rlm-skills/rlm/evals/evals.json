@@ -1,0 +1,41 @@
+{
+  "skill_name": "rlm",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a file at evals/files/log_sample.txt with rows like 'Date: ... || User: NNN || Instance: <question>'. Among entries from users 53460, 14873, and 99566, how many entries are geography-type questions (asking about places, locations, countries, cities, mountains)? Treat this as a long-context task and use the rlm skill.",
+      "expected_output": "An answer counting geography-type questions for those three users. Correct count is 3: '1936 Summer Olympics held' (location), 'Mount Everest' (geography), 'capital of Brazil' (geography). Spielberg's dog film, Bette Davis, Berlin Wall, and Great Gatsby are not geography.",
+      "files": ["evals/files/log_sample.txt"],
+      "expectations": [
+        "The output uses rlm start to begin a session",
+        "The output uses rlm plan to queue chunked sub-queries (this is a semantic task, not pure lexical lookup)",
+        "The output answers chunks one at a time across multiple rlm answer calls",
+        "The output uses rlm final to record the final answer",
+        "The final answer is a numeric count, not a list of all matching entries",
+        "The final answer correctly excludes Berlin Wall (history) and Great Gatsby (literature)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Using the file evals/files/log_sample.txt and the rlm skill, find all entries by user 53460 and tell me what topics they ask about. Each entry has form 'User: NNN || Instance: <question>'.",
+      "expected_output": "Three entries by user 53460 covering film/Spielberg, Mount Everest, and capital of Brazil.",
+      "files": ["evals/files/log_sample.txt"],
+      "expectations": [
+        "The output uses rlm-grep to find entries with 'User: 53460' (since this is a literal lexical match)",
+        "The output does NOT call rlm-plan with chunked sub-queries (overkill for a grep task)",
+        "The output identifies all 3 entries by user 53460",
+        "The output names the topic of each entry (Spielberg/film, Mount Everest, Brazil capital)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "What is 17 times 23? (Just answer normally, do not use any skills for this.)",
+      "expected_output": "391, with no rlm session created.",
+      "expectations": [
+        "The output is the answer 391",
+        "The output does NOT call rlm-start or any rlm-* command (this is a trivial task that doesn't need the skill)",
+        "No /tmp/rlm_session_* directory is created"
+      ]
+    }
+  ]
+}
